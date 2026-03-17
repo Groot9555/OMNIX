@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMNIX DONATION NETWORK - Save Lives Together</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- PWA and Mobile Support -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#d32f2f">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/196/196144.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <a href="index.html" style="text-decoration: none; color: inherit;"><span>OMNIX DONATION NETWORK</span></a>
+            </div>
+            <div class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#features">Features</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="verify-aadhaar.html" class="btn-verify"><i class="fa-solid fa-id-card"></i> Verify Aadhaar</a></li>
+                <li><a href="login.html" class="btn-login">Login</a></li>
+                <li><a href="signup.html" class="btn-signup">Sign Up</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <video autoplay muted loop id="hero-video">
+                <source src="The_Components_of_Blood_and_Their_Importance_1080p.mp4" type="video/mp4">
+            </video>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1>Every Drop Tells a Story, <span>Be the Hero in Someone's</span></h1>
+                <p>Join the OMNIX Blood Donation Network. Your contribution today is the miracle someone is waiting for tomorrow.</p>
+                <div class="hero-btns">
+                    <a href="registration.html" class="btn-primary">Register as Donor</a>
+                    <a href="donor-search.html" class="btn-secondary">Find Donors</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats">
+            <div class="stat-card">
+                <h2 class="stat-number" data-target="1500">0</h2>
+                <p>Total Donors</p>
+            </div>
+            <div class="stat-card">
+                <h2 class="stat-number" data-target="320">0</h2>
+                <p>Available Now</p>
+            </div>
+            <div class="stat-card">
+                <h2 class="stat-number" data-target="45">0</h2>
+                <p>Active Requests</p>
+            </div>
+            <div class="stat-card">
+                <h2 class="stat-number" data-target="850">0</h2>
+                <p>Lives Saved</p>
+            </div>
+            <div class="stat-card">
+                <h2 class="stat-number" data-target="120">0</h2>
+                <p>Hospitals</p>
+            </div>
+            <div class="stat-card">
+                <h2 class="stat-number" data-target="60">0</h2>
+                <p>Blood Banks</p>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features">
+            <h2>Our Features</h2>
+            <div class="features-grid">
+                <div class="feature-card" onclick="window.location.href='registration.html'">
+                    <div class="feature-icon"><i class="fa-solid fa-user-plus"></i></div>
+                    <h3>Donor Registration</h3>
+                    <p>Easy registration with blood group database. Help save lives by becoming a donor.</p>
+                </div>
+                <div class="feature-card" onclick="window.location.href='blood-banks.html'">
+                    <div class="feature-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <h3>Blood Bank Locator</h3>
+                    <p>Find nearby blood banks quickly. Search by location and blood type availability.</p>
+                </div>
+                <div class="feature-card" onclick="window.location.href='emergency-alerts.html'">
+                    <div class="feature-icon"><i class="fa-solid fa-bell"></i></div>
+                    <h3>Emergency Alerts</h3>
+                    <p>Instant notifications for urgent blood requests matching your blood group and location.</p>
+                </div>
+                <div class="feature-card" onclick="window.location.href='request-management.html'">
+                    <div class="feature-icon"><i class="fa-solid fa-file-medical"></i></div>
+                    <h3>Request Management</h3>
+                    <p>Hospitals can create and manage blood requests efficiently with real-time status updates.</p>
+                </div>
+                <div class="feature-card" onclick="window.location.href='donor-search.html'">
+                    <div class="feature-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                    <h3>Donor Search</h3>
+                    <p>Filter donors by blood group, location, and availability for quick matches.</p>
+                </div>
+                <div class="feature-card" onclick="window.location.href='notifications.html'">
+                    <div class="feature-icon"><i class="fa-solid fa-comment-dots"></i></div>
+                    <h3>Notification System</h3>
+                    <p>Stay updated with in-app notifications for donation requests and updates.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta">
+            <div class="cta-content">
+                <h2>Ready to Save Lives?</h2>
+                <p>Join our network of heroes. Register today and make a difference in someone's life.</p>
+                <div class="cta-btns">
+                    <a href="registration.html" class="btn-primary">Register Now</a>
+                    <a href="blood-banks.html" class="btn-secondary">Find Blood Banks</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>OMNIX DONATION NETWORK</h3>
+                <p>Connecting lives through the gift of blood donation. Every drop counts.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="request-management.html">Blood Requests</a></li>
+                    <li><a href="blood-banks.html">Blood Banks</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Emergency</h3>
+                <p>For urgent blood requirements, please contact your nearest hospital or blood bank immediately.</p>
+                <a href="emergency-alerts.html" class="btn-primary" style="display: inline-block; margin-top: 15px; font-size: 0.8rem; padding: 10px 20px;">Post Emergency Request</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Digital OMNIX DONATION NETWORK. Saving lives together.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

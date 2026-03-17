@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - OMNIX DONATION NETWORK</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- PWA and Mobile Support -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#d32f2f">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/196/196144.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .auth-container {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .auth-card {
+            background: var(--bg-dark);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            width: 100%;
+            max-width: 500px;
+            border: 1px solid #222;
+        }
+        .auth-card h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--text-white);
+        }
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            flex: 1;
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-gray);
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            background: var(--secondary-black);
+            border: 1px solid #333;
+            border-radius: 5px;
+            color: var(--text-white);
+            transition: var(--transition);
+        }
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--accent-bronze);
+            outline: none;
+        }
+        .auth-btn {
+            width: 100%;
+            margin-top: 10px;
+        }
+        .auth-footer {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--text-gray);
+        }
+        .auth-footer a {
+            color: var(--primary-red);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <a href="index.html" style="text-decoration: none; color: inherit;"><span>OMNIX DONATION NETWORK</span></a>
+            </div>
+            <div class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#features">Features</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="verify-aadhaar.html" class="btn-verify"><i class="fa-solid fa-id-card"></i> Verify Aadhaar</a></li>
+                <li><a href="login.html" class="btn-login">Login</a></li>
+                <li><a href="signup.html" class="btn-signup">Sign Up</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <h2>Create Account</h2>
+            <form>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" placeholder="Your phone" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="Create password" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <input type="password" placeholder="Confirm password" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary auth-btn">Sign Up</button>
+            </form>
+            <div class="auth-footer">
+                <p>Already have an account? <a href="login.html">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>OMNIX DONATION NETWORK</h3>
+                <p>Connecting lives through the gift of blood donation. Every drop counts.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="request-management.html">Blood Requests</a></li>
+                    <li><a href="blood-banks.html">Blood Banks</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Emergency</h3>
+                <p>For urgent blood requirements, please contact your nearest hospital or blood bank immediately.</p>
+                <a href="emergency-alerts.html" class="btn-primary" style="display: inline-block; margin-top: 15px; font-size: 0.8rem; padding: 10px 20px;">Post Emergency Request</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Digital OMNIX DONATION NETWORK. Saving lives together.</p>
+        </div>
+    </footer>
+
+    <!-- Firebase Implementation -->
+    <script type="module">
+        import { auth, db } from './firebase-config.js';
+        import { createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { doc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const signupForm = document.querySelector('form');
+        const submitBtn = signupForm.querySelector('button');
+
+        signupForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Collect Form Data
+            const fullName = signupForm.querySelector('input[placeholder="Your name"]').value;
+            const phone = signupForm.querySelector('input[placeholder="Your phone"]').value;
+            const email = signupForm.querySelector('input[placeholder="Enter your email"]').value;
+            const password = signupForm.querySelector('input[placeholder="Create password"]').value;
+            const confirmPassword = signupForm.querySelector('input[placeholder="Confirm password"]').value;
+
+            // Simple Validation
+            if (password !== confirmPassword) {
+                alert("Passwords do not match!");
+                return;
+            }
+
+            // Disable button during process
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Creating Account...";
+
+            try {
+                // Create Auth User
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+                
+                // Store Profile in Firestore
+                await setDoc(doc(db, "users", user.uid), {
+                    fullName: fullName,
+                    phoneNumber: phone,
+                    email: email,
+                    role: 'donor',
+                    verified: false,
+                    createdAt: new Date().toISOString()
+                });
+
+                alert("Account created successfully!");
+                window.location.href = 'dashboard.html';
+
+            } catch (error) {
+                console.error("Signup Error:", error.message);
+                alert("Error: " + error.message);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = "Sign Up";
+            }
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

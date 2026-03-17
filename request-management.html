@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Management - OMNIX DONATION NETWORK</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .manage-container { max-width: 1200px; margin: 50px auto; padding: 0 5%; }
+        .manage-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+        .request-table { width: 100%; border-collapse: collapse; background: var(--bg-dark); border-radius: 15px; overflow: hidden; border: 1px solid #333; }
+        .request-table th, .request-table td { padding: 15px 20px; text-align: left; border-bottom: 1px solid #222; }
+        .request-table th { background: #1a1a1a; color: var(--accent-bronze); text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; }
+        .request-table td { color: var(--text-gray); }
+        .status-badge { padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: bold; }
+        .status-active { background: rgba(211, 47, 47, 0.2); color: var(--primary-red); border: 1px solid var(--primary-red); }
+        .status-fulfilled { background: rgba(76, 175, 80, 0.2); color: #4caf50; border: 1px solid #4caf50; }
+        .status-pending { background: rgba(205, 127, 50, 0.2); color: var(--accent-bronze); border: 1px solid var(--accent-bronze); }
+        .action-btns { display: flex; gap: 10px; }
+        .btn-small { padding: 5px 12px; font-size: 0.8rem; border-radius: 4px; cursor: pointer; border: none; transition: var(--transition); }
+        .btn-edit { background: #333; color: white; }
+        .btn-view { background: var(--accent-bronze); color: black; }
+        .btn-edit:hover { background: #444; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <a href="index.html" style="text-decoration: none; color: inherit;"><span>OMNIX DONATION NETWORK</span></a>
+            </div>
+            <div class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#features">Features</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="verify-aadhaar.html" class="btn-verify"><i class="fa-solid fa-id-card"></i> Verify Aadhaar</a></li>
+                <li><a href="login.html" class="btn-login">Login</a></li>
+                <li><a href="signup.html" class="btn-signup">Sign Up</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="manage-container">
+        <div class="manage-header">
+            <h2>Blood Request Management</h2>
+            <button class="btn-primary">+ Create New Request</button>
+        </div>
+        <table class="request-table">
+            <thead>
+                <tr>
+                    <th>Request ID</th>
+                    <th>Patient/Hospital</th>
+                    <th>Blood Type</th>
+                    <th>Required Units</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>#BR-5421</td>
+                    <td>St. Mary's General Hospital</td>
+                    <td>O- (Negative)</td>
+                    <td>3 Units</td>
+                    <td><span class="status-badge status-active">ACTIVE</span></td>
+                    <td class="action-btns">
+                        <button class="btn-small btn-edit">Edit</button>
+                        <button class="btn-small btn-view">View</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>#BR-5420</td>
+                    <td>City Cancer Institute</td>
+                    <td>AB+ (Positive)</td>
+                    <td>1 Unit</td>
+                    <td><span class="status-badge status-fulfilled">FULFILLED</span></td>
+                    <td class="action-btns">
+                        <button class="btn-small btn-view">View</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>#BR-5419</td>
+                    <td>Westside Clinic</td>
+                    <td>B+ (Positive)</td>
+                    <td>2 Units</td>
+                    <td><span class="status-badge status-pending">PENDING</span></td>
+                    <td class="action-btns">
+                        <button class="btn-small btn-edit">Edit</button>
+                        <button class="btn-small btn-view">View</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>OMNIX DONATION NETWORK</h3>
+                <p>Connecting lives through the gift of blood donation. Every drop counts.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="request-management.html">Blood Requests</a></li>
+                    <li><a href="blood-banks.html">Blood Banks</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Emergency</h3>
+                <p>For urgent blood requirements, please contact your nearest hospital or blood bank immediately.</p>
+                <a href="emergency-alerts.html" class="btn-primary" style="display: inline-block; margin-top: 15px; font-size: 0.8rem; padding: 10px 20px;">Post Emergency Request</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Digital Blood Donation Network. Saving lives together.</p>
+        </div>
+    </footer>
+</body>
+</html>

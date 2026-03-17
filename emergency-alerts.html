@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Alerts - Blood Donation Network</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .alert-container { max-width: 1000px; margin: 50px auto; padding: 0 5%; }
+        .alert-card {
+            background: rgba(211, 47, 47, 0.1);
+            border-left: 5px solid var(--primary-red);
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            position: relative;
+            overflow: hidden;
+            border-top: 1px solid #333;
+            border-right: 1px solid #333;
+            border-bottom: 1px solid #333;
+        }
+        .alert-card::before {
+            content: 'URGENT';
+            position: absolute;
+            top: 10px;
+            right: -25px;
+            background: var(--primary-red);
+            color: white;
+            padding: 5px 30px;
+            transform: rotate(45deg);
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+        .alert-icon { font-size: 3rem; color: var(--primary-red); }
+        .alert-details { flex: 1; }
+        .alert-details h3 { color: var(--text-white); margin-bottom: 10px; }
+        .alert-details p { color: var(--text-gray); margin-bottom: 5px; }
+        .alert-meta { display: flex; gap: 20px; font-size: 0.85rem; margin-top: 10px; }
+        .alert-meta span { color: var(--accent-bronze); font-weight: bold; }
+        .respond-btn { background: var(--primary-red); border: none; padding: 10px 20px; border-radius: 5px; color: white; cursor: pointer; transition: var(--transition); }
+        .respond-btn:hover { background: #b71c1c; transform: translateY(-2px); }
+
+        /* Emergency Form Styles */
+        .emergency-form-section {
+            background: var(--bg-dark);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid var(--primary-red);
+            margin-top: 50px;
+            box-shadow: 0 0 20px rgba(211, 47, 47, 0.2);
+        }
+        .emergency-form-section h2 {
+            color: var(--primary-red);
+            margin-bottom: 25px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        .form-group { margin-bottom: 20px; }
+        .form-group.full { grid-column: span 2; }
+        .form-group label {
+            display: block;
+            color: var(--text-gray);
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: var(--secondary-black);
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: white;
+            transition: var(--transition);
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--primary-red);
+            outline: none;
+        }
+        .urgency-selector {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+        }
+        .urgency-option {
+            flex: 1;
+            padding: 15px;
+            border: 1px solid #333;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--secondary-black);
+        }
+        .urgency-option.essential {
+            border-color: #4caf50;
+            color: #4caf50;
+        }
+        .urgency-option.critical {
+            border-color: var(--primary-red);
+            color: var(--primary-red);
+        }
+        .urgency-option:hover {
+            transform: scale(1.05);
+        }
+        .submit-emergency-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--primary-red), #7f0000);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: var(--transition);
+        }
+        .submit-emergency-btn:hover {
+            box-shadow: 0 5px 15px rgba(211, 47, 47, 0.4);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <a href="index.html" style="text-decoration: none; color: inherit;"><span>OMNIX DONATION NETWORK</span></a>
+            </div>
+            <div class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#features">Features</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="verify-aadhaar.html" class="btn-verify"><i class="fa-solid fa-id-card"></i> Verify Aadhaar</a></li>
+                <li><a href="login.html" class="btn-login">Login</a></li>
+                <li><a href="signup.html" class="btn-signup">Sign Up</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="alert-container">
+        <h2>Active Emergency Alerts</h2>
+        <div class="alert-card">
+            <div class="alert-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <div class="alert-details">
+                <h3>O- Negative Required Immediately</h3>
+                <p>Urgent request from St. Mary's Hospital for emergency surgery. Needs 3 units.</p>
+                <div class="alert-meta">
+                    <span><i class="fa-solid fa-location-dot"></i> Downtown Medical Center</span>
+                    <span><i class="fa-solid fa-clock"></i> Posted 20 mins ago</span>
+                </div>
+            </div>
+            <button class="respond-btn">I can donate</button>
+        </div>
+        <div class="alert-card">
+            <div class="alert-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <div class="alert-details">
+                <h3>B+ Positive Rare Platelets Need</h3>
+                <p>Emergency platelet requirement for oncology patient. Required by tonight.</p>
+                <div class="alert-meta">
+                    <span><i class="fa-solid fa-location-dot"></i> Westside Cancer Institute</span>
+                    <span><i class="fa-solid fa-clock"></i> Posted 1 hour ago</span>
+                </div>
+            </div>
+            <button class="respond-btn">I can donate</button>
+        </div>
+
+        <!-- Emergency Request Form -->
+        <div class="emergency-form-section">
+            <h2><i class="fa-solid fa-truck-medical"></i> Post Emergency Requirement</h2>
+            <form id="emergencyForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Patient Name</label>
+                        <input type="text" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Blood Group Required</label>
+                        <select required>
+                            <option value="">Select Blood Type</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Hospital Name</label>
+                        <input type="text" placeholder="Where is the patient admitted?" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Units Required</label>
+                        <input type="number" min="1" placeholder="Number of units" required>
+                    </div>
+                    <div class="form-group full">
+                        <label>Requirement Urgency (Select One)</label>
+                        <div class="urgency-selector">
+                            <div class="urgency-option essential" onclick="setUrgency('essential')">
+                                <i class="fa-solid fa-check-double"></i><br>Essential (Non-Life Threatening)
+                            </div>
+                            <div class="urgency-option critical" onclick="setUrgency('critical')">
+                                <i class="fa-solid fa-bolt-lightning"></i><br>Critical (Immediate Danger)
+                            </div>
+                        </div>
+                        <input type="hidden" id="urgencyValue" required>
+                    </div>
+                    <div class="form-group full">
+                        <label>Emergency Message / Details</label>
+                        <textarea rows="3" placeholder="Explain why this is an emergency..."></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="submit-emergency-btn">Submit Urgent Request</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function setUrgency(type) {
+            const options = document.querySelectorAll('.urgency-option');
+            options.forEach(opt => {
+                opt.style.background = 'var(--secondary-black)';
+                opt.style.transform = 'scale(1)';
+            });
+            
+            const selected = document.querySelector('.urgency-option.' + type);
+            selected.style.background = type === 'critical' ? 'rgba(211, 47, 47, 0.2)' : 'rgba(76, 175, 80, 0.2)';
+            selected.style.transform = 'scale(1.05)';
+            document.getElementById('urgencyValue').value = type;
+        }
+
+        document.getElementById('emergencyForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const urgency = document.getElementById('urgencyValue').value;
+            if(!urgency) {
+                alert("Please select an urgency level.");
+                return;
+            }
+            alert("Emergency Request Posted! Our network of donors has been notified.");
+            window.location.reload();
+        });
+    </script>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>OMNIX DONATION NETWORK</h3>
+                <p>Connecting lives through the gift of blood donation. Every drop counts.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="request-management.html">Blood Requests</a></li>
+                    <li><a href="blood-banks.html">Blood Banks</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Emergency</h3>
+                <p>For urgent blood requirements, please contact your nearest hospital or blood bank immediately.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Digital Blood Donation Network. Saving lives together.</p>
+        </div>
+    </footer>
+</body>
+</html>

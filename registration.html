@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Registration - OMNIX DONATION NETWORK</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- PWA and Mobile Support -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#d32f2f">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/196/196144.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .reg-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 40px;
+            background: var(--bg-dark);
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #222;
+        }
+        .reg-container h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--accent-bronze);
+        }
+        .form-section {
+            margin-bottom: 30px;
+        }
+        .form-section h3 {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+            color: var(--text-white);
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group.full {
+            grid-column: span 2;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-gray);
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: var(--secondary-black);
+            border: 1px solid #333;
+            border-radius: 5px;
+            color: var(--text-white);
+            transition: var(--transition);
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--primary-red);
+            outline: none;
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+            color: var(--text-gray);
+        }
+        .checkbox-group input {
+            width: auto;
+        }
+        .reg-btn {
+            width: 100%;
+            margin-top: 20px;
+        }
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-group.full {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <a href="index.html" style="text-decoration: none; color: inherit;"><span>OMNIX DONATION NETWORK</span></a>
+            </div>
+            <div class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#features">Features</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="verify-aadhaar.html" class="btn-verify"><i class="fa-solid fa-id-card"></i> Verify Aadhaar</a></li>
+                <li><a href="login.html" class="btn-login">Login</a></li>
+                <li><a href="signup.html" class="btn-signup">Sign Up</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="reg-container">
+        <h2>Donor Registration Form</h2>
+        <form>
+            <div class="form-section">
+                <h3>Personal Information</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="regFullName" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Date of Birth</label>
+                        <input type="date" id="regDOB" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <select id="regGender" required>
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Blood Group</label>
+                        <select id="regBloodGroup" required>
+                            <option value="">Select Blood Group</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Current Location (City/District)</label>
+                        <input type="text" id="regLocation" placeholder="e.g. New Delhi" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Contact Details</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="regEmail" placeholder="Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="regPhone" placeholder="Phone Number" required>
+                    </div>
+                    <div class="form-group full">
+                        <label>Complete Address</label>
+                        <textarea id="regAddress" placeholder="Your permanent address" rows="3" required></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Health Questionnaire</h3>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="health1" required>
+                    <label for="health1">I am in good health and feel well today.</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="health2" required>
+                    <label for="health2">I have not donated blood in the last 3 months.</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="health3" required>
+                    <label for="health3">I am at least 18 years old.</label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-primary reg-btn">Register as Donor</button>
+        </form>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>OMNIX DONATION NETWORK</h3>
+                <p>Connecting lives through the gift of blood donation. Every drop counts.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="request-management.html">Blood Requests</a></li>
+                    <li><a href="blood-banks.html">Blood Banks</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Emergency</h3>
+                <p>For urgent blood requirements, please contact your nearest hospital or blood bank immediately.</p>
+                <a href="emergency-alerts.html" class="btn-primary" style="display: inline-block; margin-top: 15px; font-size: 0.8rem; padding: 10px 20px;">Post Emergency Request</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Digital OMNIX DONATION NETWORK. Saving lives together.</p>
+        </div>
+    </footer>
+    <script type="module">
+        import { auth, db } from './firebase-config.js';
+        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { doc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const regForm = document.querySelector('form');
+        const submitBtn = regForm.querySelector('button');
+
+        // Check if user is logged in on page load
+        onAuthStateChanged(auth, (user) => {
+            if (!user) {
+                console.log("No user logged in, redirecting to login...");
+                // Optional: You can show a message before redirecting
+                // alert("Please login to register as a donor.");
+                // window.location.href = 'login.html';
+            } else {
+                // Pre-fill email if available
+                if (user.email) {
+                    document.getElementById('regEmail').value = user.email;
+                }
+            }
+        });
+
+        regForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const user = auth.currentUser;
+            if (!user) {
+                alert("Please log in first to register as a donor.");
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Get all form values
+            const fullName = document.getElementById('regFullName').value.trim();
+            const dob = document.getElementById('regDOB').value;
+            const gender = document.getElementById('regGender').value;
+            const bloodGroup = document.getElementById('regBloodGroup').value;
+            const location = document.getElementById('regLocation').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const phone = document.getElementById('regPhone').value.trim();
+            const address = document.getElementById('regAddress').value.trim();
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Registering...";
+
+            try {
+                // Use setDoc with merge: true to create or update the user document
+                await setDoc(doc(db, "users", user.uid), {
+                    role: 'donor',
+                    fullName: fullName,
+                    dob: dob,
+                    gender: gender,
+                    bloodGroup: bloodGroup,
+                    location: location,
+                    email: email,
+                    phoneNumber: phone,
+                    address: address,
+                    isAvailable: true,
+                    updatedAt: new Date().toISOString()
+                }, { merge: true });
+
+                alert("Successfully registered as a donor! You are now searchable by hospitals and patients.");
+                window.location.href = 'dashboard.html';
+
+            } catch (error) {
+                console.error("Registration Error:", error);
+                alert("Error: " + error.message);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = "Register as Donor";
+            }
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - OMNIX DONATION NETWORK</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- PWA and Mobile Support -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#d32f2f">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/196/196144.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .auth-container {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .auth-card {
+            background: var(--bg-dark);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid #222;
+        }
+        .auth-card h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--text-white);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-gray);
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            background: var(--secondary-black);
+            border: 1px solid #333;
+            border-radius: 5px;
+            color: var(--text-white);
+            transition: var(--transition);
+        }
+        .form-group input:focus {
+            border-color: var(--accent-bronze);
+            outline: none;
+        }
+        .auth-btn {
+            width: 100%;
+            margin-top: 10px;
+        }
+        .auth-footer {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--text-gray);
+        }
+        .auth-footer a {
+            color: var(--primary-red);
+            text-decoration: none;
+        }
+        .forgot-password {
+            text-align: right;
+            margin-top: -10px;
+            margin-bottom: 20px;
+        }
+        .forgot-password a {
+            color: var(--accent-bronze);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+        .forgot-password a:hover {
+            color: var(--primary-red);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <a href="index.html" style="text-decoration: none; color: inherit;"><span>OMNIX DONATION NETWORK</span></a>
+            </div>
+            <div class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#features">Features</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="verify-aadhaar.html" class="btn-verify"><i class="fa-solid fa-id-card"></i> Verify Aadhaar</a></li>
+                <li><a href="login.html" class="btn-login">Login</a></li>
+                <li><a href="signup.html" class="btn-signup">Sign Up</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <h2>Login</h2>
+            <form action="dashboard.html">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+                <div class="forgot-password">
+                    <a href="#" id="forgotPwdLink">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn-primary auth-btn">Login</button>
+            </form>
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="signup.html">Sign Up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>OMNIX DONATION NETWORK</h3>
+                <p>Connecting lives through the gift of blood donation. Every drop counts.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="request-management.html">Blood Requests</a></li>
+                    <li><a href="blood-banks.html">Blood Banks</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Emergency</h3>
+                <p>For urgent blood requirements, please contact your nearest hospital or blood bank immediately.</p>
+                <a href="emergency-alerts.html" class="btn-primary" style="display: inline-block; margin-top: 15px; font-size: 0.8rem; padding: 10px 20px;">Post Emergency Request</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Digital Blood Donation Network. Saving lives together.</p>
+        </div>
+    </footer>
+
+    <!-- Firebase Implementation -->
+    <script type="module">
+        import { auth, db } from './firebase-config.js';
+        import { signInWithEmailAndPassword, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const loginForm = document.querySelector('form');
+        const submitBtn = loginForm.querySelector('button');
+        const forgotPwdLink = document.getElementById('forgotPwdLink');
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = loginForm.querySelector('input[type="email"]').value;
+            const password = loginForm.querySelector('input[type="password"]').value;
+
+            // Disable button during process
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Logging in...";
+
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                window.location.href = 'dashboard.html';
+            } catch (error) {
+                console.error("Login Error:", error.message);
+                alert("Login Failed: " + error.message);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = "Login";
+            }
+        });
+
+        // Forgot Password Logic with Email Verification
+        forgotPwdLink.addEventListener('click', async (e) => {
+            e.preventDefault();
+            const emailInput = loginForm.querySelector('input[type="email"]');
+            const email = emailInput.value.trim();
+            
+            if (!email) {
+                alert("Please enter your email address first to reset your password.");
+                emailInput.focus();
+                return;
+            }
+
+            // Show loading state
+            forgotPwdLink.innerText = "Checking...";
+            forgotPwdLink.style.pointerEvents = "none";
+
+            try {
+                console.log("Checking email registration for:", email);
+                
+                // 1. Query Firestore 'users' collection
+                const usersRef = collection(db, "users");
+                const q = query(usersRef, where("email", "==", email));
+                const querySnapshot = await getDocs(q);
+
+                if (querySnapshot.empty) {
+                    // Email NOT registered in Firestore
+                    alert("This email address is not registered with OMNIX. Please check your spelling or sign up.");
+                } else {
+                    // Email IS registered
+                    try {
+                        await sendPasswordResetEmail(auth, email);
+                        alert(`Success! A password reset link has been sent to ${email}. Please check your inbox.`);
+                    } catch (authError) {
+                        console.error("Firebase Auth Error:", authError);
+                        alert("Could not send reset email: " + authError.message);
+                    }
+                }
+            } catch (firestoreError) {
+                console.error("Firestore Permission/Error:", firestoreError);
+                
+                // FALLBACK: If Firestore check fails (due to security rules), 
+                // we try to send the reset email anyway.
+                if (confirm("We couldn't verify your account status due to a connection issue. Would you like us to try sending a reset link anyway?")) {
+                    try {
+                        await sendPasswordResetEmail(auth, email);
+                        alert("A reset link has been requested. If this email is registered, you will receive it shortly.");
+                    } catch (fallbackError) {
+                        alert("Error: " + fallbackError.message);
+                    }
+                }
+            } finally {
+                forgotPwdLink.innerText = "Forgot Password?";
+                forgotPwdLink.style.pointerEvents = "auto";
+            }
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification System - Blood Donation Network</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .notify-container { max-width: 1000px; margin: 50px auto; padding: 0 5%; }
+        .notify-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+        .notify-list { display: flex; flex-direction: column; gap: 20px; }
+        .notify-card {
+            background: var(--bg-dark);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #222;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+            transition: var(--transition);
+        }
+        .notify-card:hover { border-color: var(--accent-bronze); transform: translateX(5px); }
+        .notify-icon { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; background: rgba(205, 127, 50, 0.1); color: var(--accent-bronze); }
+        .notify-card.unread { border-left: 5px solid var(--primary-red); }
+        .notify-card.unread::after { content: ''; position: absolute; top: 15px; right: 15px; width: 10px; height: 10px; background: var(--primary-red); border-radius: 50%; }
+        .notify-content h4 { color: var(--text-white); margin-bottom: 5px; font-size: 1.1rem; }
+        .notify-content p { color: var(--text-gray); font-size: 0.9rem; margin-bottom: 5px; }
+        .notify-time { color: var(--accent-bronze); font-size: 0.8rem; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <a href="index.html" style="text-decoration: none; color: inherit;"><span>OMNIX DONATION NETWORK</span></a>
+            </div>
+            <div class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#features">Features</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="verify-aadhaar.html" class="btn-verify"><i class="fa-solid fa-id-card"></i> Verify Aadhaar</a></li>
+                <li><a href="login.html" class="btn-login">Login</a></li>
+                <li><a href="signup.html" class="btn-signup">Sign Up</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="notify-container">
+        <div class="notify-header">
+            <h2>Notifications Center</h2>
+            <button class="btn-secondary" style="font-size: 0.8rem; padding: 5px 15px;">Mark all as read</button>
+        </div>
+        <div class="notify-list">
+            <div class="notify-card unread">
+                <div class="notify-icon"><i class="fa-solid fa-droplet"></i></div>
+                <div class="notify-content">
+                    <h4>Emergency Alert Near You</h4>
+                    <p>An urgent requirement for O- blood group was posted at St. Mary's Hospital (2km away).</p>
+                    <span class="notify-time">2 mins ago</span>
+                </div>
+            </div>
+            <div class="notify-card">
+                <div class="notify-icon"><i class="fa-solid fa-check-circle"></i></div>
+                <div class="notify-content">
+                    <h4>Registration Successful</h4>
+                    <p>Welcome to the Blood Donation Network! Your account has been successfully verified.</p>
+                    <span class="notify-time">2 hours ago</span>
+                </div>
+            </div>
+            <div class="notify-card">
+                <div class="notify-icon"><i class="fa-solid fa-star"></i></div>
+                <div class="notify-content">
+                    <h4>Achievement Unlocked</h4>
+                    <p>Congratulations! You have been awarded the "Life Saver" badge for your first donation.</p>
+                    <span class="notify-time">1 day ago</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>OMNIX DONATION NETWORK</h3>
+                <p>Connecting lives through the gift of blood donation. Every drop counts.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="request-management.html">Blood Requests</a></li>
+                    <li><a href="blood-banks.html">Blood Banks</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Emergency</h3>
+                <p>For urgent blood requirements, please contact your nearest hospital or blood bank immediately.</p>
+                <a href="emergency-alerts.html" class="btn-primary" style="display: inline-block; margin-top: 15px; font-size: 0.8rem; padding: 10px 20px;">Post Emergency Request</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Digital Blood Donation Network. Saving lives together.</p>
+        </div>
+    </footer>
+</body>
+</html>

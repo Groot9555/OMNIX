@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - OMNIX DONATION NETWORK</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- PWA and Mobile Support -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#d32f2f">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/196/196144.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 30px;
+        }
+        .sidebar {
+            background: var(--bg-dark);
+            padding: 40px 30px;
+            border-radius: 20px;
+            border: 1px solid #222;
+            height: fit-content;
+            text-align: center;
+        }
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #333;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--accent-bronze);
+            border: 3px solid var(--accent-bronze);
+            position: relative;
+        }
+        .verify-badge {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background: #1a73e8;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            border: 2px solid var(--bg-dark);
+            box-shadow: 0 0 10px rgba(26, 115, 232, 0.5);
+        }
+        .user-info h2 {
+            color: var(--text-white);
+            margin-bottom: 5px;
+        }
+        .user-info p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+        .blood-group-large {
+            display: inline-block;
+            background: var(--primary-red);
+            color: white;
+            padding: 8px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        .sidebar-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            text-align: left;
+            border-top: 1px solid #333;
+            padding-top: 25px;
+        }
+        .sidebar-stats .stat-item h4 {
+            color: var(--accent-bronze);
+            font-size: 1.2rem;
+        }
+        .sidebar-stats .stat-item p {
+            font-size: 0.75rem;
+            color: var(--text-gray);
+        }
+
+        /* Aadhaar Status Styles */
+        .aadhaar-status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .aadhaar-status.verified {
+            background: rgba(76, 175, 80, 0.1);
+            color: #4caf50;
+            border: 1px solid #4caf50;
+        }
+        .aadhaar-status.unverified {
+            background: rgba(211, 47, 47, 0.1);
+            color: #d32f2f;
+            border: 1px solid #d32f2f;
+        }
+
+        /* Rewards System Styles */
+        .rewards-section {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid #333;
+            text-align: left;
+        }
+        .rewards-section h3 {
+            font-size: 1rem;
+            color: var(--accent-bronze);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .badge-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        .badge-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            opacity: 0.3;
+            filter: grayscale(1);
+            transition: var(--transition);
+        }
+        .badge-item.unlocked {
+            opacity: 1;
+            filter: grayscale(0);
+        }
+        .badge-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--secondary-black);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            border: 2px solid #333;
+            color: var(--text-gray);
+        }
+        .badge-item.unlocked .badge-icon {
+            border-color: var(--accent-bronze);
+            color: var(--accent-bronze);
+            box-shadow: 0 0 10px rgba(205, 127, 50, 0.3);
+            animation: pulse-gold 2s infinite;
+        }
+        .badge-name {
+            font-size: 0.65rem;
+            text-align: center;
+            color: var(--text-gray);
+        }
+        @keyframes pulse-gold {
+            0% { box-shadow: 0 0 0 0 rgba(205, 127, 50, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(205, 127, 50, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(205, 127, 50, 0); }
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        .dashboard-section {
+            background: var(--bg-dark);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid #222;
+        }
+        .dashboard-section h3 {
+            color: var(--text-white);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .dashboard-section h3 i {
+            color: var(--primary-red);
+        }
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .history-table th, .history-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #222;
+            color: var(--text-gray);
+        }
+        .history-table th {
+            color: var(--accent-bronze);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+        .request-card {
+            background: var(--secondary-black);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--primary-red);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .request-info h4 {
+            color: var(--text-white);
+            margin-bottom: 5px;
+        }
+        .request-info p {
+            font-size: 0.85rem;
+            color: var(--text-gray);
+        }
+        @media (max-width: 992px) {
+            .dashboard-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <a href="index.html" style="text-decoration: none; color: inherit;"><span>OMNIX DONATION NETWORK</span></a>
+            </div>
+            <div class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#features">Features</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="index.html" class="btn-login"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="dashboard-container">
+        <!-- Sidebar: Personal Info -->
+        <aside class="sidebar">
+            <div class="profile-img">
+                <i class="fa-solid fa-user"></i>
+                <div class="verify-badge" title="Aadhaar Verified">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+            </div>
+            <div class="user-info">
+                <h2 id="userName">Loading...</h2>
+                <p id="userJoinDate">Please wait...</p>
+                <div class="blood-group-large" id="userBloodGroup">--</div>
+                <div class="sidebar-stats">
+                    <div class="stat-item">
+                        <h4 id="statDonations">0</h4>
+                        <p>Times Donated</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4 id="statLives">0</h4>
+                        <p>Lives Saved</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4 id="statVolume">0L</h4>
+                        <p>Total Blood (L)</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4 id="statBadges">0</h4>
+                        <p>Badges Won</p>
+                    </div>
+                </div>
+                <!-- Aadhaar Verification Status -->
+                <div id="aadhaarStatus" class="aadhaar-status unverified">
+                    <i class="fa-solid fa-id-card"></i>
+                    <span>Aadhaar Pending</span>
+                </div>
+                <a href="verify-aadhaar.html" id="verifyAadhaarBtn" class="btn-primary" style="display: block; margin-top: 15px; font-size: 0.85rem; padding: 10px;">
+                    <i class="fa-solid fa-shield-check"></i> Verify Aadhaar Now
+                </a>
+
+                <!-- Rewards System Section -->
+                <div class="rewards-section">
+                    <h3><i class="fa-solid fa-award"></i> My Rewards</h3>
+                    <div class="badge-grid" id="badgeGrid">
+                        <div class="badge-item" id="badge-first">
+                            <div class="badge-icon"><i class="fa-solid fa-droplet"></i></div>
+                            <span class="badge-name">First Drop</span>
+                        </div>
+                        <div class="badge-item" id="badge-bronze">
+                            <div class="badge-icon"><i class="fa-solid fa-medal"></i></div>
+                            <span class="badge-name">Bronze Hero</span>
+                        </div>
+                        <div class="badge-item" id="badge-silver">
+                            <div class="badge-icon"><i class="fa-solid fa-trophy"></i></div>
+                            <span class="badge-name">Silver Saver</span>
+                        </div>
+                        <div class="badge-item" id="badge-gold">
+                            <div class="badge-icon"><i class="fa-solid fa-crown"></i></div>
+                            <span class="badge-name">Gold Life</span>
+                        </div>
+                        <div class="badge-item" id="badge-platinum">
+                            <div class="badge-icon"><i class="fa-solid fa-gem"></i></div>
+                            <span class="badge-name">Platinum</span>
+                        </div>
+                        <div class="badge-item" id="badge-verified">
+                            <div class="badge-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                            <span class="badge-name">Trusted</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Donation History -->
+            <section class="dashboard-section">
+                <h3><i class="fa-solid fa-clock-rotate-left"></i> My Donation History</h3>
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Location</th>
+                            <th>Recipient/Request</th>
+                            <th>Units</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyBody">
+                        <tr>
+                            <td colspan="4" style="text-align: center; padding: 40px;">No donation history found yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Active Requests for me -->
+            <section class="dashboard-section">
+                <h3><i class="fa-solid fa-hand-holding-heart"></i> Requests Matching My Blood Group</h3>
+                <div id="matchingRequests">
+                    <p style="color: var(--text-gray); font-size: 0.9rem;">Checking for local requests...</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Firebase Integration for Dynamic Data -->
+    <script type="module">
+        import { auth, db } from './firebase-config.js';
+        import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        // UI Elements
+        const userNameEl = document.getElementById('userName');
+        const userJoinDateEl = document.getElementById('userJoinDate');
+        const userBloodGroupEl = document.getElementById('userBloodGroup');
+        const aadhaarStatusEl = document.getElementById('aadhaarStatus');
+        const verifyAadhaarBtn = document.getElementById('verifyAadhaarBtn');
+        const logoutBtn = document.querySelector('.btn-login');
+
+        // Handle Authentication State
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                console.log("Logged in user:", user.uid);
+                
+                try {
+                    // Fetch real-time data from Firestore
+                    const docRef = doc(db, "users", user.uid);
+                    const docSnap = await getDoc(docRef);
+
+                    if (docSnap.exists()) {
+                        const userData = docSnap.data();
+                        
+                        // Update Name & Info
+                        userNameEl.innerText = userData.fullName || "User";
+                        
+                        // Format Join Date
+                        if (userData.createdAt) {
+                            const date = new Date(userData.createdAt);
+                            userJoinDateEl.innerText = `Member since ${date.toLocaleString('default', { month: 'long' })} ${date.getFullYear()}`;
+                        } else {
+                            userJoinDateEl.innerText = "Member since 2026";
+                        }
+
+                        // Update Blood Group
+                        userBloodGroupEl.innerText = userData.bloodGroup || "O+ Positive";
+
+                        // Update Aadhaar Status
+                        if (userData.verified) {
+                            aadhaarStatusEl.className = "aadhaar-status verified";
+                            aadhaarStatusEl.querySelector('span').innerText = "Aadhaar Verified";
+                            if (verifyAadhaarBtn) verifyAadhaarBtn.style.display = 'none';
+                        } else {
+                            aadhaarStatusEl.className = "aadhaar-status unverified";
+                            aadhaarStatusEl.querySelector('span').innerText = "Aadhaar Pending";
+                            if (verifyAadhaarBtn) verifyAadhaarBtn.style.display = 'block';
+                        }
+
+                        // Update Stats (Simulation or real field if exists)
+                        const donationCount = userData.donationsCount || 0;
+                        document.getElementById('statDonations').innerText = donationCount;
+                        document.getElementById('statLives').innerText = (donationCount * 3);
+
+                        // Update Badges based on donation count
+                        if (donationCount >= 1) document.getElementById('badge-first').classList.add('unlocked');
+                        if (donationCount >= 5) document.getElementById('badge-bronze').classList.add('unlocked');
+                        if (donationCount >= 10) document.getElementById('badge-silver').classList.add('unlocked');
+                        if (donationCount >= 25) document.getElementById('badge-gold').classList.add('unlocked');
+                        if (donationCount >= 50) document.getElementById('badge-platinum').classList.add('unlocked');
+                        if (userData.verified) document.getElementById('badge-verified').classList.add('unlocked');
+
+                        // Update Badges Count stat
+                        const unlockedBadges = document.querySelectorAll('.badge-item.unlocked').length;
+                        document.getElementById('statBadges').innerText = unlockedBadges;
+
+                    } else {
+                        console.log("No profile found in Firestore!");
+                        userNameEl.innerText = "Complete your profile";
+                    }
+                } catch (error) {
+                    console.error("Error fetching user data:", error);
+                    userNameEl.innerText = "Error loading profile";
+                }
+            } else {
+                // Not logged in -> Redirect to login
+                window.location.href = 'login.html';
+            }
+        });
+
+        // Logout Handler
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', async (e) => {
+                e.preventDefault();
+                try {
+                    await signOut(auth);
+                    window.location.href = 'index.html';
+                } catch (error) {
+                    alert("Error signing out");
+                }
+            });
+        }
+    </script>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>OMNIX DONATION NETWORK</h3>
+                <p>Connecting lives through the gift of blood donation. Every drop counts.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="request-management.html">Blood Requests</a></li>
+                    <li><a href="blood-banks.html">Blood Banks</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Emergency</h3>
+                <p>For urgent blood requirements, please contact your nearest hospital or blood bank immediately.</p>
+                <a href="emergency-alerts.html" class="btn-primary" style="display: inline-block; margin-top: 15px; font-size: 0.8rem; padding: 10px 20px;">Post Emergency Request</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Digital Blood Donation Network. Saving lives together.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

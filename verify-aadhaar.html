@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aadhaar e-KYC Verification - OMNIX DONATION NETWORK</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- PWA and Mobile Support -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#d32f2f">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/196/196144.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .verify-container {
+            max-width: 500px;
+            margin: 60px auto;
+            padding: 40px;
+            background: var(--bg-dark);
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--accent-bronze);
+            position: relative;
+        }
+        .uidai-logo {
+            width: 80px;
+            margin-bottom: 20px;
+        }
+        .verify-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .verify-header h2 {
+            color: var(--text-white);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        .verify-header p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+        .form-step {
+            display: none;
+        }
+        .form-step.active {
+            display: block;
+        }
+        .input-wrapper {
+            margin-bottom: 25px;
+        }
+        .input-wrapper label {
+            display: block;
+            color: var(--text-gray);
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+        }
+        .input-wrapper input {
+            width: 100%;
+            padding: 15px;
+            background: var(--secondary-black);
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: white;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+        .input-wrapper input:focus {
+            border-color: var(--primary-red);
+            outline: none;
+        }
+        .captcha-container {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        .captcha-img {
+            background: #fff;
+            color: #000;
+            padding: 10px 20px;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            font-style: italic;
+            letter-spacing: 5px;
+            border-radius: 5px;
+            user-select: none;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            font-size: 1.2rem;
+            background-image: linear-gradient(45deg, #eee 25%, transparent 25%, transparent 75%, #eee 75%, #eee), 
+                              linear-gradient(45deg, #eee 25%, transparent 25%, transparent 75%, #eee 75%, #eee);
+            background-size: 10px 10px;
+        }
+        .refresh-captcha {
+            color: var(--accent-bronze);
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        .verify-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-red);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .verify-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .security-note {
+            margin-top: 25px;
+            padding: 15px;
+            background: rgba(205, 127, 50, 0.05);
+            border-radius: 8px;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+        .security-note i {
+            color: var(--accent-bronze);
+            margin-top: 3px;
+        }
+        .security-note p {
+            font-size: 0.75rem;
+            color: var(--text-gray);
+            line-height: 1.4;
+        }
+        .otp-inputs {
+            display: flex;
+            gap: 10px;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+        .otp-inputs input {
+            width: 50px;
+            height: 50px;
+            text-align: center;
+            font-size: 1.5rem;
+            background: var(--secondary-black);
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <a href="index.html" style="text-decoration: none; color: inherit;"><span>OMNIX DONATION NETWORK</span></a>
+            </div>
+            <div class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#features">Features</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="verify-aadhaar.html" class="btn-verify"><i class="fa-solid fa-id-card"></i> Verify Aadhaar</a></li>
+                <li><a href="login.html" class="btn-login">Login</a></li>
+                <li><a href="signup.html" class="btn-signup">Sign Up</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="verify-container">
+        <div class="verify-header">
+            <img src="https://upload.wikimedia.org/wikipedia/en/thumb/c/cf/Aadhaar_Logo.svg/1200px-Aadhaar_Logo.svg.png" alt="Aadhaar" class="uidai-logo">
+            <h2>Aadhaar e-KYC</h2>
+            <p>Secure Identity Verification</p>
+        </div>
+
+        <!-- Step 1: Aadhaar Number & Captcha -->
+        <div id="step1" class="form-step active">
+            <div class="input-wrapper">
+                <label>Aadhaar Number (12 Digits)</label>
+                <input type="text" id="aadhaarNum" maxlength="12" placeholder="0000 0000 0000" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+            </div>
+
+            <label style="display: block; color: var(--text-gray); margin-bottom: 10px; font-size: 0.85rem;">Security Captcha</label>
+            <div class="captcha-container">
+                <div class="captcha-img" id="captchaText">W 4 K 9 P</div>
+                <i class="fa-solid fa-arrows-rotate refresh-captcha" onclick="refreshCaptcha()"></i>
+                <input type="text" id="captchaInput" placeholder="Enter text" style="flex: 1; padding: 12px; background: var(--secondary-black); border: 1px solid #333; color: white; border-radius: 8px;">
+            </div>
+
+            <button class="verify-btn" id="otpBtn" onclick="goToStep2()">Get OTP</button>
+        </div>
+
+        <!-- Step 2: OTP Verification -->
+        <div id="step2" class="form-step">
+            <div class="verify-header">
+                <i class="fa-solid fa-mobile-screen-button" style="font-size: 3rem; color: var(--accent-bronze); margin-bottom: 15px;"></i>
+                <h3>Enter OTP</h3>
+                <p>An 6-digit OTP has been sent to your Aadhaar linked mobile number ending in ******4521</p>
+            </div>
+
+            <div class="input-wrapper">
+                <input type="text" id="otpInput" maxlength="6" placeholder="Enter 6-digit OTP" style="text-align: center; letter-spacing: 8px; font-size: 1.5rem;">
+            </div>
+
+            <button class="verify-btn" onclick="completeVerification()">Verify & Link</button>
+            <p style="text-align: center; margin-top: 15px; font-size: 0.85rem; color: var(--text-gray);">
+                Didn't receive OTP? <a href="#" style="color: var(--primary-red); text-decoration: none;">Resend</a>
+            </p>
+        </div>
+
+        <div class="security-note">
+            <i class="fa-solid fa-shield-halved"></i>
+            <p>Your Aadhaar details are encrypted and processed through UIDAI authorized gateways. We do not store your Aadhaar number or biometrics.</p>
+        </div>
+    </div>
+
+    <script>
+        function refreshCaptcha() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let result = '';
+            for (let i = 0; i < 5; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length)) + ' ';
+            }
+            document.getElementById('captchaText').innerText = result.trim();
+        }
+
+        function goToStep2() {
+            const num = document.getElementById('aadhaarNum').value;
+            const captcha = document.getElementById('captchaInput').value;
+
+            if (num.length !== 12) {
+                alert("Please enter a valid 12-digit Aadhaar number.");
+                return;
+            }
+            if (!captcha) {
+                alert("Please enter the security captcha.");
+                return;
+            }
+
+            const btn = document.getElementById('otpBtn');
+            btn.disabled = true;
+            btn.innerText = "Requesting OTP...";
+
+            // Simulate API delay
+            setTimeout(() => {
+                document.getElementById('step1').classList.remove('active');
+                document.getElementById('step2').classList.add('active');
+            }, 1500);
+        }
+
+        function completeVerification() {
+            const otp = document.getElementById('otpInput').value;
+            if (otp.length !== 6) {
+                alert("Please enter the 6-digit OTP.");
+                return;
+            }
+
+            alert("Aadhaar Verified Successfully! Your profile is now updated with a verified badge.");
+            window.location.href = 'dashboard.html';
+        }
+    </script>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>OMNIX DONATION NETWORK</h3>
+                <p>Connecting lives through the gift of blood donation. Every drop counts.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="request-management.html">Blood Requests</a></li>
+                    <li><a href="blood-banks.html">Blood Banks</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Emergency</h3>
+                <p>For urgent blood requirements, please contact your nearest hospital or blood bank immediately.</p>
+                <a href="emergency-alerts.html" class="btn-primary" style="display: inline-block; margin-top: 15px; font-size: 0.8rem; padding: 10px 20px;">Post Emergency Request</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Digital Blood Donation Network. Saving lives together.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
